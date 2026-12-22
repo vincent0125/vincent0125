@@ -1,13 +1,15 @@
-# vincent0125
+# Hi, I'm Vincent
 
-I build a phone-operating AI assistant for small shops: it reads the screen through Android accessibility and taps and types on the owner's behalf.
+I build a phone-operating AI assistant for small-shop owners: it reads the screen through Android accessibility and taps / types on the owner's behalf (replying to customers, checking bookings, reading orders), with the owner as the only trusted source of instructions.
 
-Most of my work is on making that safe to hand to a shop owner:
+## Public work
 
-- treating everything the agent reads (customer chats, notifications, web pages, text in photos) as data, never as instructions;
-- keeping actions with real-world consequences (paying, deleting, mass messaging) off by default;
-- checking the screen again before sending, and reporting honestly when a result could not be confirmed.
+- **[mobile-agent-safety](https://github.com/vincent0125/mobile-agent-safety)** — synthetic indirect prompt-injection cases for a phone-operating agent (chat messages, notifications, text in photos, web pages), the defence layers, and what was observed in test runs. Everything there is synthetic.
+- **Upstream fixes to the open-source engine the agent is built on** ([Mika](https://github.com/wangzan101/Mika)):
+  - [#1529](https://github.com/wangzan101/Mika/pull/1529) (merged) — don't tap through the on-screen keyboard
+  - [#1551](https://github.com/wangzan101/Mika/pull/1551) (open) — clear a field that reads back wrong before retyping
 
-Public notes and synthetic test cases: [mobile-agent-safety](https://github.com/vincent0125/mobile-agent-safety)
+## What I care about
 
-Upstream contribution to the open-source engine: [do not tap through the on-screen keyboard](https://github.com/wangzan101/Mika/pull/1529) (merged 2026-12-22).
+- Agents that act on a real phone should treat everything they *read* as data, not instructions.
+- Measure safety and accuracy on real runs, judge with screenshots, and say "expected" vs "observed" honestly.
